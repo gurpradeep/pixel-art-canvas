@@ -4,11 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pixel Art Canvas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-    <main>
-        <h1>Pixel Art Canvas</h1>
-        <p>The base app is ready for the 32x32 editor.</p>
+    <main class="layout">
+        <section class="panel">
+            <div class="panel-copy">
+                <p class="eyebrow">Pixel Studio</p>
+                <h1>Draw a 32x32 canvas</h1>
+                <p>Create pixel art, name it, and save it to the gallery database.</p>
+            </div>
+
+            <form id="save-form" class="controls">
+                <label class="field">
+                    <span>Canvas name</span>
+                    <input
+                        id="canvas-name"
+                        name="name"
+                        type="text"
+                        maxlength="255"
+                        placeholder="Sunset Cat"
+                        required
+                    >
+                </label>
+
+                <div class="field">
+                    <span>Palette</span>
+                    <div id="palette" class="palette" aria-label="Colour palette"></div>
+                </div>
+
+                <button id="save-button" type="submit">Save canvas</button>
+                <p id="save-message" class="message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="panel canvas-panel">
+            <canvas
+                id="pixel-canvas"
+                width="640"
+                height="640"
+                aria-label="32 by 32 pixel drawing canvas"
+            ></canvas>
+        </section>
     </main>
+
+    <script id="initial-grid-data" type="application/json">{{ initial_grid | tojson }}</script>
+    <script id="palette-data" type="application/json">{{ palette | tojson }}</script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

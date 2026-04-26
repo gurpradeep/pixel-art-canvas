@@ -1,0 +1,1 @@
+__pycache__/ rm -r --cached __pycache__git commit -m remove cache filesgit push
