@@ -32,6 +32,48 @@ def test_index_route_serves_editor(tmp_path):
     page = response.get_data(as_text=True)
     assert "Draw a 32x32 canvas" in page
     assert "Save canvas" in page
+    assert "View gallery" in page
+
+
+def test_gallery_route_shows_saved_canvases(tmp_path):
+    app = create_test_app(tmp_path)
+
+    with app.app_context():
+        db.session.add(
+            Canvas(
+                name="First Dawn",
+                pixel_data=make_test_grid("#ABCDEF"),
+            )
+        )
+        db.session.add(
+            Canvas(
+                name="Night Bloom",
+                pixel_data=make_test_grid("#123456"),
+            )
+        )
+        db.session.commit()
+
+    client = app.test_client()
+    response = client.get("/gallery")
+
+    assert response.status_code == 200
+    page = response.get_data(as_text=True)
+    assert "Canvas gallery" in page
+    assert "First Dawn" in page
+    assert "Night Bloom" in page
+    assert "Back to drawing board" in page
+
+
+def test_gallery_route_shows_empty_state(tmp_path):
+    app = create_test_app(tmp_path)
+    client = app.test_client()
+
+    response = client.get("/gallery")
+
+    assert response.status_code == 200
+    page = response.get_data(as_text=True)
+    assert "No saved canvases yet" in page
+    assert "Open drawing board" in page
 
 
 def test_save_canvas_persists_canvas(tmp_path):

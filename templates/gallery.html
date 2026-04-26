@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Gallery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="gallery-layout">
+        <section class="panel gallery-hero">
+            <nav class="page-nav" aria-label="Primary">
+                <a class="nav-link" href="{{ url_for('index') }}">Back to drawing board</a>
+            </nav>
+            <p class="eyebrow">Saved Work</p>
+            <h1>Canvas gallery</h1>
+            <p>Browse every saved piece and jump back whenever you're ready to draw another one.</p>
+        </section>
+
+        <section class="gallery-grid" aria-label="Saved canvases">
+            {% for canvas in canvases %}
+                <article class="panel gallery-card">
+                    <canvas
+                        class="gallery-preview"
+                        width="256"
+                        height="256"
+                        data-pixel-grid='{{ canvas.pixel_data | tojson }}'
+                        aria-label="Preview of {{ canvas.name }}"
+                    ></canvas>
+                    <div class="gallery-copy">
+                        <h2>{{ canvas.name }}</h2>
+                        <p>Saved {{ canvas.created_at.strftime("%B %d, %Y at %I:%M %p") }}</p>
+                    </div>
+                </article>
+            {% else %}
+                <article class="panel gallery-empty">
+                    <h2>No saved canvases yet</h2>
+                    <p>Start on the drawing board and save your first pixel art piece.</p>
+                    <a class="nav-link" href="{{ url_for('index') }}">Open drawing board</a>
+                </article>
+            {% endfor %}
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='gallery.js') }}"></script>
+</body>
+</html>

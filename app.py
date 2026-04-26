@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, render_template, request
 
 from models import db, default_pixel_grid
-from services.canvas_service import CanvasValidationError, create_canvas
+from services.canvas_service import CanvasValidationError, create_canvas, list_canvases
 
 PALETTE = [
     "#FFFFFF",
@@ -31,6 +31,10 @@ def create_app(test_config=None):
             initial_grid=default_pixel_grid(),
             palette=PALETTE,
         )
+
+    @app.route("/gallery")
+    def gallery():
+        return render_template("gallery.html", canvases=list_canvases())
 
     @app.post("/canvases")
     def save_canvas():
